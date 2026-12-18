@@ -111,7 +111,7 @@ function draw(){
    if(r.sub){row(r.cc,X,m);if(r.change)cambio()}
    else if(r.z){box(X,y,W,h,'#555');box(X+72,y,18,h,col);
     txt('Zona tarifaria / Fare Zone',X+108,m,22,320);
-    x.beginPath();x.roundRect(X+450,m-12,50,24,12);x.fillStyle=ZC[r.con.trim().toUpperCase()]||'#777';x.fill();x.strokeStyle='#fff';x.lineWidth=2;x.stroke();x.font="700 18px Helvetica,'Helvetica Neue',Arimo,Arial";x.fillStyle='#fff';x.textAlign='left';x.textBaseline='alphabetic';const t=x.measureText(r.con);x.fillText(r.con,X+475-(t.actualBoundingBoxRight-t.actualBoundingBoxLeft)/2,m+(t.actualBoundingBoxAscent-t.actualBoundingBoxDescent)/2);txt(r.name,X+615,m,22,280,{a:'center'})}
+    x.beginPath();x.roundRect(X+450,m-12,50,24,12);x.fillStyle=ZC[r.con.trim().toUpperCase()]||'#777';x.fill();x.strokeStyle='#fff';x.lineWidth=2;x.stroke();x.font="700 18px Helvetica,'Helvetica Neue',Arimo,Arial";x.fillStyle='#fff';x.textAlign='left';x.textBaseline='alphabetic';const t=x.measureText(r.con);x.fillText(r.con,X+475-(t.actualBoundingBoxRight-t.actualBoundingBoxLeft)/2,m+(t.actualBoundingBoxAscent-t.actualBoundingBoxDescent)/2);txt(r.name,X+530,m,22,W-550)}
    else{
     dot(X+81,m,20,'#fff');dot(X+81,m,17,col);if(r.change){x.strokeStyle='#fff';x.lineWidth=5;x.beginPath();x.moveTo(X+69,m-12);x.lineTo(X+93,m+12);x.stroke();if(!r.cc.length)cambio()}
     if(r.acc)icons.ACC?x.drawImage(icons.ACC,X+12,m-19,38,38):txt('♿\uFE0E',X+36,m,44,44,{a:'center'});
