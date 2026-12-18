@@ -262,13 +262,13 @@ function draw(){
    if(final&&circ){x.beginPath();x.moveTo(X+63,end+18);x.lineTo(X+99,end+18);x.lineTo(X+81,end+48);x.fillStyle=col;x.fill()}}
   part.forEach((r,i)=>{
    const y=at(part,i),h=rh(r),m=y+h/2;const cambio=()=>{const k=r.works?'#000':'#fff';txt('Cambio de tren',X+695,m-11,22,215,{c:k});txt('Change of trains',X+695,m+13,21,215,{i:1,c:k})};
-   if(r.works){box(X,y,W,h,'#ff9900');box(X+72,y,18,h,'#ff9900');for(let yy=y+(i&&part[i-1].works?0:3);yy<y+h-2;yy+=8)box(X+72,yy,18,4,'#000')}
+   if(r.works){box(X,y,W,h,'#ffb200');box(X+72,y,18,h,'#ffb200');for(let yy=y+(i&&part[i-1].works?0:3);yy<y+h-2;yy+=8)box(X+72,yy,18,4,'#000')}
    if(r.sub){row(r.cc,X,m);if(r.change)cambio()}
    else if(r.z){box(X,y,W,h,'#555');box(X+72,y,18,h,col);
     txt('Zona tarifaria / Fare Zone',X+108,m,22,320);
     x.beginPath();x.roundRect(X+450,m-12,50,24,12);x.fillStyle=ZC[r.con.trim().toUpperCase()]||'#777';x.fill();x.strokeStyle='#fff';x.lineWidth=2;x.stroke();x.font="700 18px Helvetica,'Helvetica Neue',Arimo,Arial";x.fillStyle='#fff';x.textAlign='left';x.textBaseline='alphabetic';const t=x.measureText(r.con);x.fillText(r.con,X+475-(t.actualBoundingBoxRight-t.actualBoundingBoxLeft)/2,m+(t.actualBoundingBoxAscent-t.actualBoundingBoxDescent)/2);txt(r.name,X+530,m,22,W-550)}
    else{
-    if(r.works)dot(X+81,m,21,'#000');else{dot(X+81,m,20,st.line=='R'?'#5b6285':'#fff');dot(X+81,m,17,col)}if(r.change){x.strokeStyle=r.works?'#ff9900':st.line=='R'?'#5b6285':'#fff';x.lineWidth=5;x.beginPath();x.moveTo(X+69,m-12);x.lineTo(X+93,m+12);x.stroke();if(!r.cc.length)cambio()}
+    if(r.works)dot(X+81,m,21,'#000');else{dot(X+81,m,20,st.line=='R'?'#5b6285':'#fff');dot(X+81,m,17,col)}if(r.change){x.strokeStyle=r.works?'#ffb200':st.line=='R'?'#5b6285':'#fff';x.lineWidth=5;x.beginPath();x.moveTo(X+69,m-12);x.lineTo(X+93,m+12);x.stroke();if(!r.cc.length)cambio()}
     if(r.acc)icons.ACC?x.drawImage(r.works?blk(icons.ACC):icons.ACC,X+12,m-19,38,38):txt('♿\uFE0E',X+36,m,44,44,{a:'center'});
     const extra=(r.card?62:0)+(r.info?46:0);
     txt(r.name,X+108,m,39,560-extra,r.works?{c:'#000'}:{});
