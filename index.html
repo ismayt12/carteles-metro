@@ -254,6 +254,13 @@ function person(cx,top,h,k,c){x.save();x.fillStyle=c;x.strokeStyle=c;x.lineCap='
  if(k=='baby'){x.beginPath();x.arc(cx-h*.21,top+h*.36,h*.06,0,7);x.fill();x.beginPath();x.roundRect(cx-h*.3,top+h*.42,h*.14,h*.14,3);x.fill()}
  if(k=='old'||k=='old2'){x.lineWidth=h*.035;x.beginPath();x.moveTo(cx+h*.2,top+h*.5);x.lineTo(cx+h*.26,top+h);x.stroke();if(k=='old2'){x.beginPath();x.moveTo(cx-h*.2,top+h*.5);x.lineTo(cx-h*.26,top+h);x.stroke()}}
  x.restore()}
+function pic(cx,top,h,k,c){x.save();x.translate(cx,top);x.strokeStyle=x.fillStyle=c;x.lineCap=x.lineJoin='round';
+ const ln=(a,b,d,e,w)=>{x.lineWidth=w*h;x.beginPath();x.moveTo(a*h,b*h);x.lineTo(d*h,e*h);x.stroke()},ci=(a,b,r)=>{x.beginPath();x.arc(a*h,b*h,r*h,0,7);x.fill()},qd=(a,b,p,q,d,e,w)=>{x.lineWidth=w*h;x.beginPath();x.moveTo(a*h,b*h);x.quadraticCurveTo(p*h,q*h,d*h,e*h);x.stroke()};
+ if(k=='preg'){ci(0,.095,.085);x.beginPath();x.moveTo(-.09*h,.22*h);x.lineTo(.09*h,.22*h);x.lineTo(.13*h,.66*h);x.lineTo(-.13*h,.66*h);x.closePath();x.fill();ci(.03,.46,.14);ln(.1,.3,.1,.46,.045);ln(-.05,.66,-.05,.97,.075);ln(.05,.66,.05,.97,.075)}
+ else if(k=='baby'){ci(0,.095,.085);x.beginPath();x.moveTo(-.1*h,.22*h);x.lineTo(.1*h,.22*h);x.lineTo(.14*h,.66*h);x.lineTo(-.14*h,.66*h);x.closePath();x.fill();ln(-.05,.66,-.05,.97,.075);ln(.05,.66,.05,.97,.075);ci(-.2,.3,.055);x.save();x.translate(-.09*h,.4*h);x.rotate(-.55);x.beginPath();x.roundRect(-.12*h,-.05*h,.24*h,.1*h,.05*h);x.fill();x.restore();ln(.1,.3,-.03,.44,.055)}
+ else if(k=='old'){ci(.12,.14,.08);qd(.07,.22,-.07,.3,-.07,.56,.15);ln(.08,.3,.2,.5,.05);ln(.2,.48,.23,.97,.03);ln(-.07,.56,-.07,.97,.075);ln(-.05,.56,.07,.97,.075)}
+ else if(k=='old2'){ci(0,.095,.082);x.beginPath();x.roundRect(-.12*h,.21*h,.24*h,.4*h,.07*h);x.fill();ln(-.04,.58,-.045,.97,.085);ln(.04,.58,.045,.97,.085);ln(-.11,.27,-.18,.52,.05);ln(.11,.27,.18,.52,.05);ln(-.19,.46,-.21,.97,.032);ln(.19,.46,.21,.97,.032)}
+ x.restore()}
 function liftIcon(px,cy,s,c){x.save();x.strokeStyle=c;x.fillStyle=c;x.lineWidth=Math.max(3,s*.04);x.lineJoin='round';const by=cy-s*.34,bh=s*.8;x.beginPath();x.roundRect(px,by,s,bh,s*.1);x.stroke();
  [[.32,1],[.62,0]].forEach(([f,dn])=>{const ax=px+s*f,t=cy-s*.5,l=s*.17;x.beginPath();x.moveTo(ax,t);x.lineTo(ax,t+l);x.stroke();const y0=dn?t+l:t,d=dn?-1:1,hy=dn?t+l+s*.02:t-s*.02;x.beginPath();x.moveTo(ax-s*.06,hy+d*s*.07);x.lineTo(ax+s*.06,hy+d*s*.07);x.lineTo(ax,hy);x.closePath();x.fill()});
  [.25,.5,.75].forEach(f=>person(px+s*f,by+bh*.16,bh*.68,'',c));x.restore()}
@@ -261,7 +268,7 @@ function drawLift(){const W=900,G=22,FW=230,BL='#11188a',AC='#1d4ea2',GR='#58a42
  rows.forEach(r=>{if(!gs.length||r.fl)gs.push({fl:r.fl||'',fs:r.fs,rs:[]});gs[gs.length-1].rs.push(r)});
  const rh=r=>r.sub?164:140,HH=st.lpref!==false?200:0,BR=st.lbro!==false?brLines():[],BH=BR.length?44+BR.length*70:0,RT=rows.reduce((a,r)=>a+rh(r),0),H=Math.max(160,HH+RT+BH);
  cv.width=W+2*G;cv.height=H;box(0,0,cv.width,H,'#808080');x.save();x.translate(G,0);box(0,0,W,H,BL);
- if(HH){box(0,0,W,HH,LT);txt('Uso preferente',36,70,66,470,{c:AC});txt('Preferential use',36,140,54,470,{i:1,c:AC});{const im=icons.ACC||icons.ACC2;if(im){const k=Math.min(100/im.width,100/im.height);x.drawImage(tint(im,AC),496,100-im.height*k/2,im.width*k,im.height*k)}}[['preg',648],['baby',712],['old',776],['old2',842]].forEach(([k,cx])=>person(cx,38,124,k,AC))}
+ if(HH){box(0,0,W,HH,LT);txt('Uso preferente',36,70,66,470,{c:AC});txt('Preferential use',36,140,54,470,{i:1,c:AC});{const im=icons.ACC||icons.ACC2;if(im){const k=Math.min(100/im.width,100/im.height);x.drawImage(tint(im,AC),496,100-im.height*k/2,im.width*k,im.height*k)}}[['baby',648],['preg',712],['old',776],['old2',842]].forEach(([k,cx])=>pic(cx,38,124,k,AC))}
  let y=HH;gs.forEach((g,gi)=>{const gh=g.rs.reduce((a,r)=>a+rh(r),0),gr=g.rs.every(r=>r.bg=='g'),cy=y+gh/2;box(0,y,FW,gh,gr?GR:BL);
   if(g.fl){if(g.fs=='c'){const cr=Math.min(80,gh/2-14),q=cr/80;dot(FW/2,cy,cr,'#fff');dot(FW/2,cy,cr-8*q,gr?GR:BL);dot(FW/2,cy,cr-15*q,'#fff');txt(g.fl,FW/2,cy+4*q,Math.round((g.fl.length>2?64:80)*q),cr*1.3,{a:'center',c:gr?GR:BL})}else txt(g.fl,FW/2,cy+4,g.fl.length>2?76:112,FW-30,{a:'center'})}
   let ry=y;g.rs.forEach((r,ri)=>{const h=rh(r),cy2=ry+h/2,wb=r.bg=='w'||(r.bg!='g'&&['biblio','museo','tienda','info','tarjeta'].includes(r.pl)),bg=r.bg=='g'?GR:wb?LT:BL,tc=wb?AC:'#fff';box(FW,ry,W-FW,h,bg);if(ri)box(FW,ry,W-FW,3,'#fff');
